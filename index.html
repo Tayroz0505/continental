@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atacado Continental</title>
+<meta name="description" content="Fale com a Atacado Continental no WhatsApp ou veja os iPhones para alugar. Sem consulta ao SPC e Serasa.">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:title" content="Atacado Continental">
+<meta property="og:description" content="Fale com a loja no WhatsApp ou veja os iPhones para alugar.">
+<meta property="og:url" content="https://tayroz0505.github.io/continental/">
+<meta property="og:image" content="https://tayroz0505.github.io/continental/logo.jpg">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Michroma&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060606;--txt:#f4f0e1;
+  --gold:#c9a227;--gold2:#f3d77e;--ink:#1a1405;
+  --gold-g:linear-gradient(135deg,#f9e6a4 0%,#e0bb48 45%,#b88f1f 100%);
+  --zap-g:linear-gradient(135deg,#5cf59c 0%,#25d366 48%,#14ac50 100%);--zap-ink:#03200f;
+  --ease:cubic-bezier(.2,.8,.2,1);--mola:cubic-bezier(.3,1.5,.5,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{color:var(--txt);font-family:'Manrope',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+svg,img,canvas{display:block}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* a parede escura do logo, com a luz vindo de cima */
+.palco{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate;display:grid;
+  grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);justify-items:center;
+  background:radial-gradient(120% 70% at 22% 0%,#2a2926 0%,#141312 42%,var(--bg) 78%)}
+.luz{position:absolute;left:50%;top:50%;width:min(1100px,190vw);aspect-ratio:1;transform:translate(-50%,-50%);z-index:0;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(201,162,39,.34),rgba(201,162,39,.1) 45%,transparent 72%);animation:respirar 6s ease-in-out infinite}
+
+/* iPhones girando em volta dos botões */
+.anel{position:absolute;inset:0;z-index:1;touch-action:pan-y;cursor:grab}
+.anel.puxando{cursor:grabbing}
+.anel img{position:absolute;left:0;top:0;width:auto;will-change:transform;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;opacity:0}
+#po{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+
+/* marca */
+.marca{grid-row:1;align-self:center;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none;
+  padding:max(16px,env(safe-area-inset-top)) 16px 10px}
+.aguia{height:clamp(64px,15.5svh,150px);width:auto;overflow:visible}
+.aguia path{fill:url(#ouro);stroke:#fdf0c0;stroke-opacity:.55;stroke-width:4}
+h1{font-family:'Michroma','Manrope',sans-serif;font-weight:700;font-size:clamp(15px,4.75vw,30px);letter-spacing:-.02em;line-height:1.3;white-space:nowrap;margin-top:clamp(10px,2svh,20px);
+  color:transparent;background:linear-gradient(100deg,#c9a227 0%,#f3d77e 22%,#d9b23c 40%,#fff9e2 50%,#d9b23c 60%,#f3d77e 78%,#c9a227 100%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;
+  animation:abrir .9s var(--ease) .15s backwards}
+.marca p{font-weight:700;font-size:clamp(14px,4vw,18px);margin-top:4px;animation:subir .7s var(--ease) .35s backwards}
+
+/* botões, sempre no meio da tela */
+.botoes{grid-row:2;z-index:4;position:relative;width:min(430px,100% - 36px);display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.btn{position:relative;display:flex;align-items:center;gap:14px;min-height:80px;padding:13px 16px 13px 13px;border-radius:26px;transition:transform .3s var(--mola)}
+.btn .fundo{position:absolute;inset:0;border-radius:inherit;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.14)}
+.btn .fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 32%,rgba(255,255,255,.75) 50%,transparent 68%);transform:translateX(-110%)}
+.btn::before,.btn::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--onda);opacity:0;pointer-events:none;animation:onda 2.8s ease-out infinite}
+.btn::after{animation-delay:1.4s}
+.btn>*{position:relative}
+.zap{--onda:#25d366;color:var(--zap-ink);animation:saltar .75s var(--mola) .3s backwards}
+.zap .fundo{background:var(--zap-g)}
+.site{--onda:#f3d77e;color:var(--ink);animation:saltar .75s var(--mola) .45s backwards}
+.site .fundo{background:var(--gold-g)}
+.site::before{animation-delay:.7s}.site::after{animation-delay:2.1s}
+.btn:active{transform:scale(.95)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:5px}
+@media (hover:hover){.btn:hover{transform:translateY(-4px) scale(1.025)}.btn:hover .seta svg{animation-duration:.7s}.btn:active{transform:scale(.97)}}
+.icone{flex:none;width:54px;height:54px;border-radius:17px;display:grid;place-items:center;overflow:hidden}
+.zap .icone{background:#03200f;color:#4dee90}
+.zap .icone svg{width:31px;height:31px;animation:chamar 2.8s ease-in-out infinite}
+.site .icone{background:#171204}
+.troca{position:relative;width:100%;height:100%}
+.troca img{position:absolute;left:50%;top:50%;height:42px;width:auto;transform:translate(-50%,-50%) translateY(54px);opacity:0;transition:transform .6s var(--mola),opacity .3s}
+.troca img.on{transform:translate(-50%,-50%);opacity:1}
+.troca img.foi{transform:translate(-50%,-50%) translateY(-54px);opacity:0}
+.texto{flex:1;min-width:0}
+.texto b{display:block;font-weight:800;font-size:clamp(15.5px,4.75vw,20px);letter-spacing:-.035em;line-height:1.2;white-space:nowrap}
+.sub{display:grid;font-weight:700;font-size:clamp(12px,3.45vw,14.5px);letter-spacing:-.015em;line-height:1.4;margin-top:2px;overflow:hidden;white-space:nowrap}
+.sub span{grid-area:1/1;transform:translateY(110%);opacity:0;transition:transform .5s var(--ease),opacity .3s}
+.sub span.on{transform:none;opacity:1}
+.sub span.foi{transform:translateY(-110%);opacity:0}
+.balao{flex:none;display:flex;gap:4px;padding:11px 10px;border-radius:14px 14px 4px 14px;background:#fff}
+.balao i{width:6px;height:6px;border-radius:50%;background:#128c3f;animation:digitar 1.2s ease-in-out infinite}
+.balao i:nth-child(2){animation-delay:.16s}.balao i:nth-child(3){animation-delay:.32s}
+.seta{flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--gold2);display:grid;place-items:center;overflow:hidden}
+.seta svg{width:19px;height:19px;animation:ir 1.8s ease-in-out infinite}
+
+/* rajada de vento: o brilho passa pelo nome e depois pelos dois botões */
+.vento h1{animation:abrir .9s var(--ease) .15s backwards,reluzir 1.5s ease-in-out}
+.vento .zap .fundo::after{animation:brilho 1s ease-in-out .45s}
+.vento .site .fundo::after{animation:brilho 1s ease-in-out .7s}
+
+/* fita dourada */
+.fita{position:absolute;left:-4%;right:-4%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;background:var(--gold-g);color:var(--ink);transform:rotate(-1.6deg);padding:11px 0;overflow:hidden;box-shadow:0 -14px 34px -12px rgba(0,0,0,.75);animation:esticar .8s var(--ease) .5s backwards;pointer-events:none}
+.trilho{display:flex;width:max-content;will-change:transform}
+.trilho span{display:inline-flex;align-items:center;gap:16px;padding-right:16px;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.trilho svg{height:17px;width:auto;fill:currentColor}
+
+@media (min-width:700px){
+  .botoes{gap:18px;width:450px}.btn{min-height:88px;padding:15px 20px 15px 16px;gap:16px}
+  .icone{width:58px;height:58px}.trilho span{font-size:16px}
+}
+/* celular deitado: marca pequena e botões lado a lado */
+@media (max-height:520px) and (min-width:560px){
+  .botoes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:min(760px,100% - 48px)}
+  .marca{padding-block:max(10px,env(safe-area-inset-top)) 8px}.aguia{height:48px}h1{font-size:17px;margin-top:5px}.marca p{font-size:13px;margin-top:0}.btn{min-height:74px}
+  .fita{padding:6px 0;bottom:8px}.trilho span{font-size:12px}
+}
+/* celular bem estreito */
+@media (max-width:359px){
+  .btn{gap:10px;padding-inline:10px 11px}.icone{width:46px;height:46px;border-radius:14px}.troca img{height:36px}
+  .texto b{font-size:14.5px}.sub{font-size:11.5px}.balao{padding:9px 7px;gap:3px}.balao i{width:5px;height:5px}.seta{width:32px;height:32px}
+}
+/* celular bem baixo, em pé */
+@media (max-height:560px) and (max-width:559px){
+  .btn{min-height:68px;padding-block:8px}.botoes{gap:12px}.marca p{display:none}.fita{padding:7px 0;bottom:10px}.trilho span{font-size:12px}
+}
+
+@keyframes respirar{50%{opacity:.6;transform:translate(-50%,-50%) scale(1.12)}}
+@keyframes abrir{from{clip-path:inset(0 100% 0 0);opacity:0}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes reluzir{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes subir{from{opacity:0;transform:translateY(14px)}}
+@keyframes saltar{from{opacity:0;transform:translateY(40px) scale(.8)}}
+@keyframes onda{0%{opacity:.85;transform:none}70%,100%{opacity:0;transform:scale(1.09,1.38)}}
+@keyframes brilho{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+@keyframes chamar{0%,52%,100%{transform:none}58%{transform:rotate(-16deg) scale(1.1)}65%{transform:rotate(14deg) scale(1.1)}72%{transform:rotate(-12deg) scale(1.1)}79%{transform:rotate(9deg) scale(1.06)}87%{transform:rotate(-4deg)}}
+@keyframes digitar{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-5px);opacity:1}}
+@keyframes ir{0%{transform:translateX(-28px)}26%,80%{transform:none}100%{transform:translateX(28px)}}
+@keyframes esticar{from{transform:rotate(-1.6deg) translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="palco" id="palco">
+  <div class="luz"></div>
+  <div class="anel" id="anel" aria-hidden="true"></div>
+  <canvas id="po" aria-hidden="true"></canvas>
+
+  <header class="marca">
+    <svg class="aguia" id="aguia" viewBox="36 36 848 660" aria-hidden="true">
+      <defs><linearGradient id="ouro" gradientUnits="userSpaceOnUse" x1="-700" y1="0" x2="1600" y2="500">
+        <stop offset="0" stop-color="#b88f1f"/><stop offset=".3" stop-color="#e9c65c"/><stop offset=".42" stop-color="#c9a227"/>
+        <stop offset=".5" stop-color="#fffbe8"/><stop offset=".58" stop-color="#c9a227"/><stop offset=".72" stop-color="#e9c65c"/><stop offset="1" stop-color="#b88f1f"/>
+      </linearGradient></defs>
+      <path fill-rule="evenodd" d="M187 104C190 78 232 47 330 43C470 38 600 95 680 160C730 205 765 240 793 268C740 240 680 205 605 180C690 235 790 330 798 530C760 440 700 375 618 338C635 420 640 520 620 610C570 480 500 370 400 305C300 240 200 210 130 213C105 215 88 225 80 248C55 225 40 190 48 160C55 130 85 118 120 112C150 109 170 110 187 104ZM268 98C288 113 338 115 358 98C335 88 292 88 268 98Z"/>
+      <path d="M222 248C310 300 375 400 378 500C380 580 330 650 245 688C290 620 308 560 305 470C302 390 280 330 222 248Z"/>
+      <path d="M360 332C430 380 470 450 474 530C476 590 440 650 370 662C410 600 415 520 405 450C398 410 385 370 360 332Z"/>
+      <path d="M476 428C520 460 548 510 551 560C550 600 525 635 482 642C512 590 515 530 500 480C495 460 487 445 476 428Z"/>
+      <path d="M640 378C700 410 738 450 740 510C740 560 710 600 658 606C690 560 695 510 683 460C675 430 660 400 640 378Z"/>
+      <path d="M722 245C810 290 870 380 874 470C876 515 855 550 820 564C830 480 800 380 770 320C755 290 740 265 722 245Z"/>
+    </svg>
+    <h1>ATACADO CONTINENTAL</h1>
+    <p>Seu iPhone novo, pagando por mês.</p>
+  </header>
+
+  <main class="botoes" id="botoes">
+    <a class="btn zap" href="https://wa.me/5549998114221?text=Ol%C3%A1+vim+pelo+Instagram">
+      <span class="fundo"></span>
+      <span class="icone"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>
+      <span class="texto"><b>Chamar no WhatsApp</b><span class="sub"><span class="on">Fale agora com a loja</span></span></span>
+      <span class="balao" aria-hidden="true"><i></i><i></i><i></i></span>
+    </a>
+    <a class="btn site" href="https://tayroz0505.github.io/iphones/#iphones">
+      <span class="fundo"></span>
+      <span class="icone" aria-hidden="true"><span class="troca" id="troca"></span></span>
+      <span class="texto"><b>Ver iPhones para alugar</b>
+        <span class="sub" id="sub" aria-hidden="true"><span class="on">Sem consulta ao SPC e Serasa</span><span>Pode assinar com nome sujo</span><span>Entre na lista de espera</span></span>
+        <span class="so-leitor">Sem consulta ao SPC e Serasa. Pode assinar com nome sujo. Entre na lista de espera.</span></span>
+      <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </main>
+
+  <div class="fita" id="fita" aria-hidden="true"><div class="trilho" id="trilho"></div></div>
+</div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const palco = $('palco'), anel = $('anel'), botoes = $('botoes'), fita = $('fita'), trilho = $('trilho'), tela = $('po'), ctx = tela.getContext('2d');
+const SITE = document.querySelector('.site').href;
+const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lim = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, k) => a + (b - a) * k;
+const sair = k => 1 - Math.pow(1 - lim(k, 0, 1), 3);
+const mola = k => { k = lim(k, 0, 1) - 1; return 1 + 2.4 * k * k * k + 1.4 * k * k; };
+
+/* iPhones */
+const FOTOS = ['17-pro-max-laranja', '16-ultramarino', '16-pro-deserto', '16-rosa', '17-pro-azul', '16-verde', '14-pro-max-roxo', '15-pro-max-natural'];
+const fones = FOTOS.map((n, i) => {
+  const el = new Image(); el.src = `fotos/${n}.webp`; el.alt = ''; el.draggable = false; anel.append(el);
+  return { el, a: i / FOTOS.length * Math.PI * 2, z: -1 };
+});
+$('troca').innerHTML = [0, 1, 3, 5].map((i, k) => `<img src="fotos/${FOTOS[i]}.webp" alt="" class="${k ? '' : 'on'}">`).join('');
+
+/* fita: os mesmos textos do site de aluguel */
+const ave = `<svg viewBox="36 36 848 660">${[...document.querySelectorAll('#aguia path')].map(p => `<path fill-rule="evenodd" d="${p.getAttribute('d')}"/>`).join('')}</svg>`;
+const uma = ['Sem consulta ao SPC e Serasa', 'Pode assinar com nome sujo', 'Do iPhone 14 ao 17 Pro Max', 'Capa, película e carregador inclusos', 'Planos de 12 a 48 meses'].map(f => `<span>${f}${ave}</span>`).join('');
+trilho.innerHTML = uma + uma + uma;
+
+/* troca de textos e fotos dentro do botão dourado */
+const rodar = (itens, ms) => { let k = 0; setInterval(() => {
+  itens.forEach(x => x.classList.remove('foi'));
+  itens[k].classList.remove('on'); itens[k].classList.add('foi');
+  k = (k + 1) % itens.length; itens[k].classList.add('on');
+}, ms); };
+if (!parado) { rodar([...$('sub').children], 2600); rodar([...$('troca').children], 1300); }
+
+/* medidas */
+let W, H, dpr, topo, base, alto, yF, yB, rx, lado, larguraFita, pos = [];
+function medir() {
+  W = palco.clientWidth; H = palco.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+  tela.width = W * dpr; tela.height = H * dpr;
+  topo = botoes.offsetTop; base = topo + botoes.offsetHeight;
+  const espaco = fita.offsetTop - base;
+  alto = lim(espaco * .97, 110, 330);
+  yF = base + espaco * .53 + 6; yB = topo - 2;
+  rx = W < 700 ? Math.max(W * .74, alto * 1.12) : Math.min(W * .42, 640);
+  lado = W > 900 ? lim(330 / alto - 1, 0, .95) : 0; // na tela larga, os iPhones crescem dos lados, onde tem espaço
+  fones.forEach(f => f.el.style.height = alto + 'px');
+  larguraFita = trilho.scrollWidth / 3;
+  const n = Math.round(lim(W * H / 5200, 45, 130));
+  while (pos.length < n) pos.push(grao(true)); pos.length = n;
+}
+const grao = espalhar => ({ x: espalhar ? Math.random() * W : -20, y: Math.random() * H, p: Math.random(), f: Math.random() * 6.28 });
+
+/* faíscas quando toca num botão */
+let faiscas = [];
+function estourar(x, y, cor) {
+  for (let i = 0; i < 34; i++) { const a = Math.random() * 6.28, v = 120 + Math.random() * 380; faiscas.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90, v: 1, cor }); }
+}
+const local = e => { const r = palco.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+document.querySelector('.zap').addEventListener('pointerdown', e => estourar(...local(e), '#4dee90'));
+document.querySelector('.site').addEventListener('pointerdown', e => estourar(...local(e), '#ffe9a0'));
+
+/* arrastar gira o anel; tocar num iPhone abre o site */
+let giro = 0, dedo = null;
+anel.addEventListener('pointerdown', e => { dedo = { x: e.clientX, x0: e.clientX, y0: e.clientY, t: performance.now(), alvo: e.target }; giro = 0; });
+addEventListener('pointermove', e => {
+  if (!dedo) return;
+  const dx = e.clientX - dedo.x, t = performance.now();
+  if (Math.abs(e.clientX - dedo.x0) > 8) anel.classList.add('puxando');
+  angulo -= dx / rx; giro = lim(-dx / rx / Math.max(.008, (t - dedo.t) / 1000), -7, 7); dedo.x = e.clientX; dedo.t = t;
+  if (parado) desenhar(9, 0, 0);
+});
+const soltar = e => {
+  if (!dedo) return;
+  const d = dedo; dedo = null; anel.classList.remove('puxando');
+  if (e.type === 'pointerup' && d.alvo.tagName === 'IMG' && Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 8) { estourar(...local(e), '#ffe9a0'); location.href = SITE; }
+};
+addEventListener('pointerup', soltar); addEventListener('pointercancel', soltar);
+
+/* no computador, a cena acompanha o mouse */
+let mx = 0, my = 0, sx = 0, sy = 0;
+if (matchMedia('(hover:hover)').matches) addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+
+/* águia */
+const penas = [...document.querySelectorAll('#aguia path')], raiz = [[420, 250], [222, 248], [360, 332], [476, 428], [640, 378], [722, 245]];
+const luz = $('ouro'), aguia = $('aguia');
+
+let angulo = 0, xFita = 0;
+function desenhar(t, dt, g) {
+  const abre = 1 + 1.5 * (1 - sair((t - .25) / 1.5)), vis = lim((t - .25) / .6, 0, 1);
+  sx += (mx - sx) * .06; sy += (my - sy) * .06;
+  for (const f of fones) {
+    const a = f.a + angulo, d = (Math.sin(a) + 1) / 2, c = Math.cos(a);
+    const maior = 1 + lado * Math.pow(Math.abs(c), 1.4), e = mix(.3, 1, Math.pow(d, 1.25)) * maior;
+    const x = W / 2 + c * rx * mix(.62, 1, d) * abre - sx * 60 * d;
+    const y = mix(yB, yF, Math.pow(d, 1.1)) + Math.sin(t * 1.5 + f.a * 2) * 6 * e - sy * 26 * d - alto * e * (1 - 1 / maior) / 2;
+    f.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-50%) perspective(900px) rotateY(${(-c * 34).toFixed(1)}deg) rotateZ(${(c * 5 + Math.sin(t * 1.1 + f.a * 3) * 2 + g * 4).toFixed(2)}deg) scale(${e.toFixed(3)})`;
+    f.el.style.opacity = (vis * mix(.28, 1, Math.pow(d, .9))).toFixed(2);
+    const z = Math.round(d * 100); if (z !== f.z) f.el.style.zIndex = f.z = z;
+  }
+  penas.forEach((p, i) => {
+    const [ox, oy] = raiz[i], k = parado ? 1 : mola((t - .1 - i * .09) / .6);
+    const ang = i ? -(1.6 * Math.sin(t * 2 - i * .7) + g * (6 + 3.5 * Math.sin(t * 13 - i * 1.1))) : 0;
+    p.setAttribute('transform', `translate(${ox} ${oy}) rotate(${ang.toFixed(2)}) scale(${Math.max(.001, k).toFixed(3)}) translate(${-ox} ${-oy})`);
+  });
+  aguia.style.transform = `translate(${(sx * 18).toFixed(1)}px,${(Math.sin(t * 1.4) * 4).toFixed(1)}px) rotate(${(Math.sin(t * .9) * 1.6 - g * 3).toFixed(2)}deg)`;
+  if (larguraFita) { xFita = (xFita + (46 + g * 120) * dt) % larguraFita; trilho.style.transform = `translate3d(${-xFita}px,0,0)`; }
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineCap = 'round';
+  for (const p of pos) {
+    const v = (14 + p.p * 60) * (1 + g * 9);
+    p.x += v * dt; p.y += Math.sin(t * 1.3 + p.f) * 14 * dt - 5 * dt;
+    if (p.x > W + 30 || p.y < -10) Object.assign(p, grao(false), { p: p.p });
+    ctx.globalAlpha = (.18 + p.p * .6) * (.6 + .4 * Math.sin(t * 3 + p.f * 5)); ctx.strokeStyle = p.p > .6 ? '#ffe9a0' : '#c9a227'; ctx.lineWidth = .8 + p.p * 1.7;
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - Math.max(.1, v * .07 * g), p.y + .1); ctx.stroke();
+  }
+  faiscas = faiscas.filter(f => (f.v -= dt * 1.5) > 0);
+  for (const f of faiscas) {
+    f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 620 * dt;
+    ctx.globalAlpha = f.v; ctx.fillStyle = f.cor; ctx.beginPath(); ctx.arc(f.x, f.y, 1 + f.v * 3, 0, 6.29); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* rajada de vento a cada 5 segundos: mexe nas penas, no pó dourado, no giro e no brilho */
+const CICLO = 5, SOPRO = 2;
+let t = 0, antes = 0, rajada = -1;
+function quadro(agora) {
+  const dt = Math.min(.05, (agora - (antes || agora)) / 1000); antes = agora; t += dt;
+  const u = t % CICLO, g = u < SOPRO ? Math.pow(Math.sin(Math.PI * u / SOPRO), 2) : 0, n = Math.floor(t / CICLO);
+  if (n !== rajada) { rajada = n; palco.classList.add('vento'); } else if (u > 2.4) { palco.classList.remove('vento'); }
+  if (!dedo) { angulo += giro * dt; giro *= Math.pow(.12, dt); angulo -= (.26 + g * .5) * dt; }
+  luz.setAttribute('gradientTransform', `translate(${mix(-1500, 1300, lim(u / 1.5, 0, 1)).toFixed(0)} 0)`);
+  desenhar(t, dt, g);
+  requestAnimationFrame(quadro);
+}
+
+medir();
+const refazer = () => { medir(); if (parado) desenhar(9, 0, 0); };
+addEventListener('resize', refazer); addEventListener('load', refazer);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(refazer);
+if (parado) desenhar(9, 0, 0); else requestAnimationFrame(quadro);
+})();
+</script>
+</body>
+</html>
